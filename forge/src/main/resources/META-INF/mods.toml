@@ -4,7 +4,7 @@ loaderVersion = "[40,)"
 license = "Insert License Here"
 
 [[mods]]
-modId = "vs_template"
+modId = "strand_vs"
 version = "${version}"
 displayName = "Valkyrien Skies Addon Template"
 authors = "Me!"
@@ -13,28 +13,28 @@ This is an example description! Tell everyone what your mod is about!
 '''
 logoFile = "icon.png"
 
-[[dependencies.vs_template]]
+[[dependencies.strand_vs]]
 modId = "forge"
 mandatory = true
 versionRange = "[47,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.vs_template]]
+[[dependencies.strand_vs]]
 modId = "minecraft"
 mandatory = true
 versionRange = "[1.20.1,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.vs_template]]
+[[dependencies.strand_vs]]
 modId = "architectury"
 mandatory = true
 versionRange = "[9.1.12,)"
 ordering = "AFTER"
 side = "BOTH"
 
-[[dependencies.vs_template]]
+[[dependencies.strand_vs]]
 modId = "valkyrienskies"
 mandatory = true
 versionRange = "[2.4.0,)"
