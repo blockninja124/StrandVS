@@ -2,6 +2,7 @@ package com.blockninja.strand_vs
 
 import com.blockninja.strand_vs.commands.StrandCommand
 import com.mojang.brigadier.CommandDispatcher
+import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
 
 
@@ -16,7 +17,7 @@ object StrandVSMod {
         // Write common init code here.
     }
 
-    fun registerCommands(dispatcher: CommandDispatcher<CommandSourceStack>) {
-        StrandCommand.register(dispatcher)
+    fun registerCommands(dispatcher: CommandDispatcher<CommandSourceStack>, commandBuildContext: CommandBuildContext) {
+        StrandCommand.register(dispatcher, commandBuildContext)
     }
 }

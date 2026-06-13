@@ -1,57 +1,38 @@
 package com.blockninja.strand_vs.forge
 
+import com.blockninja.strand_vs.StrandVSMod
 import com.blockninja.strand_vs.forge.client.StrandVSModForgeClient
-import dev.architectury.platform.forge.EventBuses
-import net.minecraft.world.item.BlockItem
-import net.minecraft.world.item.Item
-import net.minecraft.world.level.block.Block
+import net.minecraftforge.common.MinecraftForge
+import net.minecraftforge.event.RegisterCommandsEvent
+import net.minecraftforge.eventbus.api.SubscribeEvent
 import net.minecraftforge.fml.common.Mod
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext
 import net.minecraftforge.fml.loading.FMLEnvironment
-import net.minecraftforge.registries.DeferredRegister
-import net.minecraftforge.registries.ForgeRegistries
-import net.minecraftforge.registries.RegistryObject
-import com.blockninja.strand_vs.StrandVSMod
+import thedarkcolour.kotlinforforge.KotlinModLoadingContext
+import thedarkcolour.kotlinforforge.forge.MOD_BUS
+
 
 @Mod(StrandVSMod.MOD_ID)
 class StrandVSModForge {
 
-    //Deferred Registries
-    private val BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, StrandVSMod.MOD_ID)
-    private val ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, StrandVSMod.MOD_ID)
-    private val ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, StrandVSMod.MOD_ID)
-    private val BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, StrandVSMod.MOD_ID)
-
-    // Put RegistryObjects here:
-
-    // end of RegistryObjects
-
     init {
         val modEventBus = FMLJavaModLoadingContext.get().modEventBus
-        // Submit our event bus to let Architectury API register our content on the right time.
-        EventBuses.registerModEventBus(StrandVSMod.MOD_ID, modEventBus)
 
-        modEventBus.addListener(::init)
+        MinecraftForge.EVENT_BUS.register(this.javaClass)
+
         if (FMLEnvironment.dist.isClient) {
             modEventBus.addListener(StrandVSModForgeClient.Companion::clientInit)
         }
 
-        // Run our common setup.
         StrandVSMod.init();
-    }
-
-    // Helper function, taken from VS2.
-    private fun registerBlockAndItem(registryName: String, blockSupplier: () -> Block): RegistryObject<Block> {
-        val blockRegistry = BLOCKS.register(registryName, blockSupplier)
-        ITEMS.register(registryName) { BlockItem(blockRegistry.get(), Item.Properties()) }
-        return blockRegistry
     }
 
     companion object {
         @JvmStatic
-        fun init (event: FMLCommonSetupEvent) {
-            // Put anything initialized on forge-side here.
+        @SubscribeEvent
+        fun onRegisterCommands(event: RegisterCommandsEvent) {
+            StrandVSMod.registerCommands(event.dispatcher, event.buildContext)
         }
     }
+
 }
