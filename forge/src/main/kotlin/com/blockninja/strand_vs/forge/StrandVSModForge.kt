@@ -1,5 +1,6 @@
-package org.valkyrienskies.vs_template.forge
+package com.blockninja.strand_vs.forge
 
+import com.blockninja.strand_vs.forge.client.StrandVSModForgeClient
 import dev.architectury.platform.forge.EventBuses
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
@@ -11,17 +12,16 @@ import net.minecraftforge.fml.loading.FMLEnvironment
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries
 import net.minecraftforge.registries.RegistryObject
-import org.valkyrienskies.vs_template.VSTemplateMod
-import org.valkyrienskies.vs_template.forge.client.VSTemplateModForgeClient
+import com.blockninja.strand_vs.StrandVSMod
 
-@Mod(VSTemplateMod.MOD_ID)
+@Mod(StrandVSMod.MOD_ID)
 class StrandVSModForge {
 
     //Deferred Registries
-    private val BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, VSTemplateMod.MOD_ID)
-    private val ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, VSTemplateMod.MOD_ID)
-    private val ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, VSTemplateMod.MOD_ID)
-    private val BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, VSTemplateMod.MOD_ID)
+    private val BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, StrandVSMod.MOD_ID)
+    private val ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, StrandVSMod.MOD_ID)
+    private val ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, StrandVSMod.MOD_ID)
+    private val BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, StrandVSMod.MOD_ID)
 
     // Put RegistryObjects here:
 
@@ -30,15 +30,15 @@ class StrandVSModForge {
     init {
         val modEventBus = FMLJavaModLoadingContext.get().modEventBus
         // Submit our event bus to let Architectury API register our content on the right time.
-        EventBuses.registerModEventBus(VSTemplateMod.MOD_ID, modEventBus)
+        EventBuses.registerModEventBus(StrandVSMod.MOD_ID, modEventBus)
 
         modEventBus.addListener(::init)
         if (FMLEnvironment.dist.isClient) {
-            modEventBus.addListener(VSTemplateModForgeClient.Companion::clientInit)
+            modEventBus.addListener(StrandVSModForgeClient.Companion::clientInit)
         }
 
         // Run our common setup.
-        VSTemplateMod.init();
+        StrandVSMod.init();
     }
 
     // Helper function, taken from VS2.

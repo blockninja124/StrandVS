@@ -1,7 +1,7 @@
-package org.valkyrienskies.vs_template.fabric
+package com.blockninja.strand_vs.fabric
 
+import com.blockninja.strand_vs.StrandVSMod
 import net.fabricmc.api.ModInitializer
-import org.valkyrienskies.vs_template.VSTemplateMod
 
 /**
  * The fabric-side initializer for the mod. Used for fabric-platform-specific code.
@@ -9,6 +9,6 @@ import org.valkyrienskies.vs_template.VSTemplateMod
 class StrandVSModFabric : ModInitializer {
     override fun onInitialize() {
         // Put anything initialized on fabric-side here, such as platform-specific registries.
-        VSTemplateMod.init()
+        StrandVSMod.init()
     }
 }

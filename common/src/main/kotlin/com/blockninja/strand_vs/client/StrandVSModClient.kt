@@ -1,4 +1,4 @@
-package org.valkyrienskies.vs_template.client
+package com.blockninja.strand_vs.client
 
 /**
  * The common static client object that represents the mod.

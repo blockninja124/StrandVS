@@ -1,7 +1,7 @@
-package org.valkyrienskies.vs_template.fabric.client
+package com.blockninja.strand_vs.fabric.client
 
+import com.blockninja.strand_vs.client.StrandVSModClient
 import net.fabricmc.api.ClientModInitializer
-import org.valkyrienskies.vs_template.client.VSTemplateModClient
 
 /**
  * The fabric-side client initializer for the mod. Used for fabric-platform-specific code that runs on the client exclusively.
@@ -9,6 +9,6 @@ import org.valkyrienskies.vs_template.client.VSTemplateModClient
 class StrandVSModFabricClient : ClientModInitializer {
     override fun onInitializeClient() {
         // Put anything initialized on fabric-side client here.
-        VSTemplateModClient.initClient()
+        StrandVSModClient.initClient()
     }
 }
