@@ -18,7 +18,7 @@
       "main": [
         {
           "adapter": "kotlin",
-          "value": "StrandVSModFabric"
+          "value": "com.blockninja.strand_vs.StrandVSModFabric"
         }
       ]
     },
