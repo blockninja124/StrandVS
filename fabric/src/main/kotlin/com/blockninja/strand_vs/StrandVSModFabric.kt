@@ -2,6 +2,8 @@ package com.blockninja.strand_vs
 
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
+import net.minecraft.world.level.block.LevelEvent
 
 class StrandVSModFabric : ModInitializer {
     override fun onInitialize() {
@@ -13,6 +15,10 @@ class StrandVSModFabric : ModInitializer {
         CommandRegistrationCallback.EVENT.register({ dispatcher, registryAccess, environment ->
             StrandVSMod.registerCommands(dispatcher, registryAccess)
         })
+
+        ServerTickEvents.START_SERVER_TICK.register {
+            TickScheduler.onServerTick()
+        }
 
         StrandVSMod.LOG.info("Hello Fabric world!")
         StrandVSMod.init()

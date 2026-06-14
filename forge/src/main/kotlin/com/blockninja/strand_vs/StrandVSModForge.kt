@@ -2,6 +2,7 @@ package com.blockninja.strand_vs
 
 import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.event.RegisterCommandsEvent
+import net.minecraftforge.event.TickEvent
 import net.minecraftforge.eventbus.api.SubscribeEvent
 import net.minecraftforge.fml.common.Mod
 
@@ -23,6 +24,12 @@ class StrandVSModForge {
         @SubscribeEvent
         fun onRegisterCommands(event: RegisterCommandsEvent) {
             StrandVSMod.registerCommands(event.dispatcher, event.buildContext)
+        }
+
+        @JvmStatic
+        @SubscribeEvent
+        fun onServerTick(event: TickEvent.ServerTickEvent) {
+            TickScheduler.onServerTick()
         }
     }
 }

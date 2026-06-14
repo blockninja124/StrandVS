@@ -1,5 +1,6 @@
 package com.blockninja.strand_vs.commands
 
+import com.blockninja.strand_vs.TickScheduler
 import com.mojang.brigadier.CommandDispatcher
 import com.mojang.brigadier.arguments.BoolArgumentType
 import com.mojang.brigadier.arguments.DoubleArgumentType
@@ -117,6 +118,7 @@ class StrandCommand {
             var angle = 0.0
 
             var shipsToDisableCollisions = mutableListOf<ServerShip>()
+            shipsToDisableCollisions.add(firstShip)
 
             for (i in 0..teeth) {
                 val tempPair = spawnShipStick(level, intPos, radius+1, state)
@@ -124,7 +126,8 @@ class StrandCommand {
                 shipsToDisableCollisions.add(tempPair.second)
                 val thisAngle = angle
                 // Sussy capturing of locals here but whatever
-                level.server.execute {
+
+                TickScheduler.schedule(10) {
                     val rotation = Quaterniond()
                     if (vertical) {
                         rotation.rotateZ(thisAngle)
@@ -150,7 +153,7 @@ class StrandCommand {
 
             }
 
-            level.server.execute {
+            TickScheduler.schedule(15) {
                 shipsToDisableCollisions.forEach { ship ->
                     shipsToDisableCollisions.forEach { ship2 ->
                         gtpa.disableCollisionBetween(ship.id, ship2.id)
