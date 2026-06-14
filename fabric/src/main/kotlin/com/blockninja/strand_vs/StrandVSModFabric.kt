@@ -1,20 +1,20 @@
-package com.blockninja.strand_vs.fabric
+package com.blockninja.strand_vs
 
-import com.blockninja.strand_vs.StrandVSMod
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 
-/**
- * The fabric-side initializer for the mod. Used for fabric-platform-specific code.
- */
 class StrandVSModFabric : ModInitializer {
     override fun onInitialize() {
-        // Put anything initialized on fabric-side here, such as platform-specific registries.
+        // This method is invoked by the Fabric mod loader when it is ready
+        // to load your mod. You can access Fabric and Common code in this
+        // project.
 
+        // Use Fabric to bootstrap the Common mod.
         CommandRegistrationCallback.EVENT.register({ dispatcher, registryAccess, environment ->
             StrandVSMod.registerCommands(dispatcher, registryAccess)
         })
 
+        StrandVSMod.LOG.info("Hello Fabric world!")
         StrandVSMod.init()
     }
 }

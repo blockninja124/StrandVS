@@ -194,7 +194,7 @@ class StrandCommand {
             level.setBlockAndUpdate(centerPos2, Blocks.DIAMOND_BLOCK.defaultBlockState())
 
             val pose0 = VSJointPose(
-                centerPos.center.toJOML().sub(1.0+decimal, 0.0, 0.0),
+                centerPos.center.toJOML().sub(1.0 + decimal, 0.0, 0.0),
                 Quaterniond()
             )
 

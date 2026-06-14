@@ -1,11 +1,15 @@
 {
   "required": true,
-  "package": "com.blockninja.strand_vs.mixin",
-  "compatibilityLevel": "JAVA_17",
   "minVersion": "0.8",
-  "client": [
-  ],
+  "package": "com.blockninja.strand_vs.mixin",
+  "refmap": "${mod_id}.refmap.json",
+  "compatibilityLevel": "JAVA_17",
   "mixins": [
+  ],
+  "client": [
+    "MixinTitleScreen"
+  ],
+  "server": [
   ],
   "injectors": {
     "defaultRequire": 1
