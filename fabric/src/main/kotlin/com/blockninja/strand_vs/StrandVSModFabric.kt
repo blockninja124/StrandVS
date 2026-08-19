@@ -1,5 +1,7 @@
 package com.blockninja.strand_vs
 
+import com.blockninja.strand_vs.bezier.BezierTest
+import com.blockninja.strand_vs.util.BezierUtil
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
@@ -19,6 +21,11 @@ class StrandVSModFabric : ModInitializer {
         ServerTickEvents.START_SERVER_TICK.register {
             TickScheduler.onServerTick()
         }
+
+        ServerTickEvents.START_WORLD_TICK.register {
+            BezierTest.onLevelTick(it.level)
+        }
+
 
         StrandVSMod.LOG.info("Hello Fabric world!")
         StrandVSMod.init()

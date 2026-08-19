@@ -1,14 +1,18 @@
 package com.blockninja.strand_vs
 
+import com.blockninja.strand_vs.bezier.BezierTest
+import com.blockninja.strand_vs.commands.BezierCommand
 import com.blockninja.strand_vs.commands.StrandCommand
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.world.item.Items
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
 import com.blockninja.strand_vs.platform.PlatformHelper
+import com.blockninja.strand_vs.util.BezierUtil
 import com.mojang.brigadier.CommandDispatcher
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
+import org.valkyrienskies.mod.common.ValkyrienSkiesMod
 
 // This class is part of the common project meaning it is shared between all supported loaders. Code written here can only
 // import and access the vanilla codebase, libraries used by vanilla, and optionally third party libraries that provide
@@ -41,10 +45,15 @@ object StrandVSMod {
         if (PlatformHelper.INSTANCE.isModLoaded("examplemod")) {
             LOG.info("Hello to examplemod")
         }
+
+        ValkyrienSkiesMod.vsCore.physTickEvent.on {
+            BezierTest.onPhysTick(it.world)
+        }
     }
 
     fun registerCommands(dispatcher: CommandDispatcher<CommandSourceStack>, commandBuildContext: CommandBuildContext) {
         StrandCommand.register(dispatcher, commandBuildContext)
+        BezierCommand.register(dispatcher, commandBuildContext)
     }
 
 }
