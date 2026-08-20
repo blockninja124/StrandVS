@@ -1,6 +1,7 @@
 package com.blockninja.strand_vs
 
 import com.blockninja.strand_vs.bezier.BezierTest
+import com.blockninja.strand_vs.bezier.FollowSplineAttachment
 import com.blockninja.strand_vs.commands.BezierCommand
 import com.blockninja.strand_vs.commands.StrandCommand
 import net.minecraft.core.registries.BuiltInRegistries
@@ -12,6 +13,8 @@ import com.blockninja.strand_vs.util.BezierUtil
 import com.mojang.brigadier.CommandDispatcher
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
+import org.valkyrienskies.core.api.VsBeta
+import org.valkyrienskies.core.api.util.PhysTickOnly
 import org.valkyrienskies.mod.common.ValkyrienSkiesMod
 
 // This class is part of the common project meaning it is shared between all supported loaders. Code written here can only
@@ -20,35 +23,11 @@ import org.valkyrienskies.mod.common.ValkyrienSkiesMod
 // however it will be compatible with all supported mod loaders.
 object StrandVSMod {
     const val MOD_ID = "strand_vs"
-    const val MOD_NAME = "VS Template"
 
-    @JvmStatic
-    val LOG: Logger = LoggerFactory.getLogger(MOD_NAME)
-
-    // The loader specific projects are able to import and use any code from the common project. This allows you to
-    // write the majority of your code here and load it from your loader specific projects. This example has some
-    // code that gets invoked by the entry point of the loader specific projects.
+    @OptIn(VsBeta::class)
     @JvmStatic
     fun init() {
-        LOG.info(
-            "Hello from Common init on {}! we are currently in a {} environment!",
-            PlatformHelper.INSTANCE.platformName,
-            PlatformHelper.INSTANCE.getEnvironmentName()
-        )
-        LOG.info("The ID for diamonds is {}", BuiltInRegistries.ITEM.getKey(Items.DIAMOND))
-
-        // It is common for all supported loaders to provide a similar feature that can not be used directly in the
-        // common code. A popular way to get around this is using Java's built-in service loader feature to create
-        // your own abstraction layer. You can learn more about this in our provided services class. In this example
-        // we have an interface in the common code and use a loader specific implementation to delegate our call to
-        // the platform specific approach.
-        if (PlatformHelper.INSTANCE.isModLoaded("examplemod")) {
-            LOG.info("Hello to examplemod")
-        }
-
-        ValkyrienSkiesMod.vsCore.physTickEvent.on {
-            BezierTest.onPhysTick(it.world)
-        }
+        ValkyrienSkiesMod.vsCore.registerAttachment(FollowSplineAttachment::class.java)
     }
 
     fun registerCommands(dispatcher: CommandDispatcher<CommandSourceStack>, commandBuildContext: CommandBuildContext) {

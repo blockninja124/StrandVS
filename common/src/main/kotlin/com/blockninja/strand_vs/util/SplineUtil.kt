@@ -8,7 +8,6 @@ import kotlin.math.floor
 
 class SplineUtil {
     class Spline() {
-        private var u = 0.0
         private val curves = mutableListOf<BezierUtil.BezierCurve3D>()
 
         fun clear() {
