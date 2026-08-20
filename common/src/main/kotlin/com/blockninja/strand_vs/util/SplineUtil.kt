@@ -4,7 +4,6 @@ import com.blockninja.strand_vs.util.BezierUtil.ControlPoint
 import com.blockninja.strand_vs.util.BezierUtil.CurvePoint
 import org.joml.Vector3d
 import org.joml.Vector3dc
-import org.valkyrienskies.core.impl.shadow.cu
 import kotlin.math.floor
 
 class SplineUtil {
@@ -36,7 +35,7 @@ class SplineUtil {
 
             val adjustedCurve = curve.copy(
                 p0 = lastCurve.p3,
-                p1 = BezierUtil.ControlPoint(
+                p1 = ControlPoint(
                     newPoint,
                     lastCurve.p3.up
                 )
@@ -76,25 +75,22 @@ class SplineUtil {
         }
 
         fun closestPoint(point: Vector3dc): CurvePoint {
-            var minT = 0.0
-            var maxT = curves.size.toDouble()
+            // Search every segment for its closest point,
+            // then search those points for the closest to us
+            // TODO: Analyse performance
+            var best: CurvePoint? = null
+            var bestD = Double.MAX_VALUE
 
-            repeat(30) {
-                val t1 = minT + (maxT - minT) / 3.0
-                val t2 = maxT - (maxT - minT) / 3.0
-
-                val d1 = interpolate(t1).distanceSquared(point)
-                val d2 = interpolate(t2).distanceSquared(point)
-
-                if (d1 < d2) {
-                    maxT = t2
-                } else {
-                    minT = t1
+            curves.forEachIndexed { i, curve ->
+                val candidate = curve.closestPoint(point)
+                val d = candidate.position.distanceSquared(point)
+                if (d < bestD) {
+                    bestD = d
+                    best = CurvePoint(candidate.position, i + candidate.t)
                 }
             }
 
-            val t = (minT + maxT) / 2.0
-            return CurvePoint(interpolate(t), t)
+            return best ?: CurvePoint(Vector3d(), 0.0)
         }
 
         fun forEachControlPoint(f: (ControlPoint) -> Unit) {

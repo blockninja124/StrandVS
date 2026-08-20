@@ -9,38 +9,54 @@ object BezierUtil {
 
     data class BezierCurve3D(val p0: ControlPoint, val p1: ControlPoint, val p2: ControlPoint, val p3: ControlPoint) {
 
-        // TODO: use bernstien to be faster
         fun interpolate(t: Double): Vector3d {
             val t = t.coerceIn(0.0..1.0)
-            val line00 = p0.position.lerp(p1.position, t, Vector3d())
-            val line01 = p1.position.lerp(p2.position, t, Vector3d())
-            val line02 = p2.position.lerp(p3.position, t, Vector3d())
+            val oneMinusT = 1.0 - t
 
-            val line10 = line00.lerp(line01, t, Vector3d())
-            val line11 = line01.lerp(line02, t, Vector3d())
+            val b0 = oneMinusT * oneMinusT * oneMinusT
+            val b1 = 3.0 * oneMinusT * oneMinusT * t
+            val b2 = 3.0 * oneMinusT * t * t
+            val b3 = t * t * t
 
-            val line20 = line10.lerp(line11, t, Vector3d())
-
-            return line20
+            return Vector3d(p0.position).mul(b0)
+                .add(Vector3d(p1.position).mul(b1))
+                .add(Vector3d(p2.position).mul(b2))
+                .add(Vector3d(p3.position).mul(b3))
         }
 
         fun interpolateRoll(t: Double): Vector3d {
             val t = t.coerceIn(0.0..1.0)
-            val line00 = p0.up.lerp(p1.up, t, Vector3d())
-            val line01 = p1.up.lerp(p2.up, t, Vector3d())
-            val line02 = p2.up.lerp(p3.up, t, Vector3d())
+            val oneMinusT = 1.0 - t
 
-            val line10 = line00.lerp(line01, t, Vector3d())
-            val line11 = line01.lerp(line02, t, Vector3d())
+            val b0 = oneMinusT * oneMinusT * oneMinusT
+            val b1 = 3.0 * oneMinusT * oneMinusT * t
+            val b2 = 3.0 * oneMinusT * t * t
+            val b3 = t * t * t
 
-            val line20 = line10.lerp(line11, t, Vector3d())
-
-            return line20
+            return Vector3d(p0.up).mul(b0)
+                .add(Vector3d(p1.up).mul(b1))
+                .add(Vector3d(p2.up).mul(b2))
+                .add(Vector3d(p3.up).mul(b3))
         }
 
         fun closestPoint(point: Vector3dc): CurvePoint {
-            var minT = 0.0
-            var maxT = 1.0
+            // We sample a few to prevent local maxima on S shaped curves
+            // TODO: Analyse performance
+            val samples = 32
+            var bestT = 0.0
+            var bestD = Double.MAX_VALUE
+            for (i in 0..samples) {
+                val t = i.toDouble() / samples
+                val d = interpolate(t).distanceSquared(point)
+                if (d < bestD) {
+                    bestD = d
+                    bestT = t
+                }
+            }
+
+            val step = 1.0 / samples
+            var minT = (bestT - step).coerceAtLeast(0.0)
+            var maxT = (bestT + step).coerceAtMost(1.0)
 
             repeat(30) {
                 val t1 = minT + (maxT - minT) / 3.0
