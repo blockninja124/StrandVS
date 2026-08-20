@@ -21,7 +21,12 @@ object BezierTest {
     fun onLevelTick(level: ServerLevel) {
         u = curve.incrementU(u)
 
-        (level.shipWorld?.loadedShips?.getById(shipId ?: -1) as? LoadedServerShip)?.setAttachment(FollowSplineAttachment(curve))
+        val ship = (level.shipWorld?.loadedShips?.getById(shipId ?: -1) as? LoadedServerShip)
+        ship?.let {
+            val a = it.getAttachment(FollowSplineAttachment::class.java) ?: FollowSplineAttachment()
+            a.curve = curve
+            it.setAttachment(a)
+        }
 
         val pos = curve.interpolate(u)
         level.sendParticles(

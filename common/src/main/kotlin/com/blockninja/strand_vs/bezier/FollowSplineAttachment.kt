@@ -54,7 +54,7 @@ class FollowSplineAttachment(@Volatile var curve: SplineUtil.Spline = SplineUtil
             motions = motions
         )
 
-        if (jointId != null && physLevel.getJointsFromShip(physShip.id).contains(jointId)) {
+        if (jointId != null) {
             physLevel.updateJoint(jointId!!, joint)
         } else {
             jointId = physLevel.addJoint(joint)
