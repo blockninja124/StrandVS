@@ -1,5 +1,6 @@
 package com.blockninja.strand_vs
 
+import com.blockninja.strand_vs.bezier.BezierItem
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
@@ -12,7 +13,7 @@ object FabricItems {
     @JvmStatic
     val BEZIER_ITEM: Item =
         register(
-            Item(FabricItemSettings()),
+            BezierItem(FabricItemSettings()),
             "bezier_item"
         )
 
