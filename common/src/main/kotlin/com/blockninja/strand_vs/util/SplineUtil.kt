@@ -44,9 +44,9 @@ class SplineUtil {
         }
 
         fun interpolate(u: Double): Vector3d {
-            u.coerceIn(0.0, curves.size.toDouble())
+            val u = u.coerceIn(0.0, curves.size.toDouble())
             val i = floor(u).toInt()
-            val t = u % 1
+            val t = u.mod(1.0)
 
             val curve = curves.getOrNull(i) ?: return Vector3d()
 
@@ -54,7 +54,7 @@ class SplineUtil {
         }
 
         fun interpolateRoll(u: Double): Vector3d {
-            u.coerceIn(0.0, curves.size.toDouble())
+            val u = u.coerceIn(0.0, curves.size.toDouble())
             val i = floor(u).toInt()
             val t = u % 1
 
@@ -64,7 +64,7 @@ class SplineUtil {
         }
 
         fun tangent(u: Double): Vector3d {
-            u.coerceIn(0.0, curves.size.toDouble())
+            val u = u.coerceIn(0.0, curves.size.toDouble())
             val i = floor(u).toInt()
             val t = u % 1
 
