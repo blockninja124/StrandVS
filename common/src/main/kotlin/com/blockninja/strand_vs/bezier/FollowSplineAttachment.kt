@@ -12,6 +12,7 @@ import org.valkyrienskies.core.internal.joints.VSD6Joint
 import org.valkyrienskies.core.internal.joints.VSJointPose
 import org.valkyrienskies.core.internal.world.VsiPhysLevel
 import java.util.EnumMap
+import kotlin.math.pow
 
 class FollowSplineAttachment(@Volatile var curve: SplineUtil.Spline = SplineUtil.Spline()): ShipPhysicsListener {
     private var jointId: Int? = null
@@ -24,6 +25,15 @@ class FollowSplineAttachment(@Volatile var curve: SplineUtil.Spline = SplineUtil
         physLevel as VsiPhysLevel
 
         val point = curve.closestPoint(physShip.transform.positionInWorld)
+        val distance = physShip.transform.positionInWorld.distanceSquared(point.position)
+        if (distance > 2.0.pow(2.0)) {
+            if (jointId != null && jointId != -1) {
+                physLevel.removeJoint(jointId ?: -1)
+                jointId = null
+            }
+            return
+        }
+
         val direction = curve.tangent(point.t).normalize()
         val up = curve.interpolateRoll(point.t).normalize()
 
@@ -51,10 +61,11 @@ class FollowSplineAttachment(@Volatile var curve: SplineUtil.Spline = SplineUtil
                 physShip.transform.positionInShip,
                 Quaterniond()
             ),
+            compliance = 0.0,
             motions = motions
         )
 
-        if (jointId != null) {
+        if (jointId != null && jointId != -1) {
             physLevel.updateJoint(jointId!!, joint)
         } else {
             jointId = physLevel.addJoint(joint)
