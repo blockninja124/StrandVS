@@ -20,6 +20,12 @@
           "adapter": "kotlin",
           "value": "com.blockninja.strand_vs.StrandVSModFabric"
         }
+      ],
+      "client": [
+        {
+          "adapter": "kotlin",
+          "value": "com.blockninja.strand_vs.client.StrandVSModFabricClient"
+        }
       ]
     },
     "mixins": [

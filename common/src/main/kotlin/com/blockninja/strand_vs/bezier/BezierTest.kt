@@ -11,7 +11,7 @@ import org.valkyrienskies.mod.api.shipWorld
 import org.valkyrienskies.mod.api.toJOML
 
 object BezierTest {
-    val curve = SplineUtil.Spline()
+    var curve = SplineUtil.Spline()
     var u = 0.0
 
     @Volatile
@@ -19,7 +19,7 @@ object BezierTest {
 
     @OptIn(GameTickOnly::class)
     fun onLevelTick(level: ServerLevel) {
-        u = curve.incrementU(u)
+        //u = curve.incrementU(u)
 
         val ship = (level.shipWorld?.loadedShips?.getById(shipId ?: -1) as? LoadedServerShip)
         ship?.let {
@@ -28,7 +28,7 @@ object BezierTest {
             it.setAttachment(a)
         }
 
-        val pos = curve.interpolate(u)
+        /*val pos = curve.interpolate(u)
         level.sendParticles(
             ParticleTypes.SOUL,
             pos.x,
@@ -104,6 +104,6 @@ object BezierTest {
                     0.0
                 )
             }
-        }
+        }*/
     }
 }
