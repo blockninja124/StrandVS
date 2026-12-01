@@ -15,17 +15,19 @@ object BezierTest {
     var u = 0.0
 
     @Volatile
-    var shipId: ShipId? = null
+    var shipIds: List<ShipId>? = null
 
     @OptIn(GameTickOnly::class)
     fun onLevelTick(level: ServerLevel) {
         //u = curve.incrementU(u)
 
-        val ship = (level.shipWorld?.loadedShips?.getById(shipId ?: -1) as? LoadedServerShip)
-        ship?.let {
-            val a = it.getAttachment(FollowSplineAttachment::class.java) ?: FollowSplineAttachment()
-            a.curve = curve
-            it.setAttachment(a)
+        shipIds?.forEach { shipId ->
+            val ship = (level.shipWorld?.loadedShips?.getById(shipId ?: -1) as? LoadedServerShip)
+            ship?.let {
+                val a = it.getAttachment(FollowSplineAttachment::class.java) ?: FollowSplineAttachment()
+                a.curve = curve
+                it.setAttachment(a)
+            }
         }
 
         /*val pos = curve.interpolate(u)

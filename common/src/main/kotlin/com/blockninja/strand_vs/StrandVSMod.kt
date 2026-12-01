@@ -53,6 +53,17 @@ object StrandVSMod {
         spline.addCurve(curve)
         spline.addCurve(curve)
         spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
 
         Network.register()
     }

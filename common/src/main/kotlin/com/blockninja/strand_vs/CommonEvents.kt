@@ -12,6 +12,8 @@ import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.core.BlockPos
 import org.joml.Vector3d
 import org.valkyrienskies.mod.api.toJOML
+import kotlin.math.max
+import kotlin.math.min
 
 object CommonEvents {
 
@@ -143,6 +145,38 @@ object CommonEvents {
                 )
             }
 
+
+            //region make the bezier continuous
+            if (hoveredIndex == 0 || hoveredIndex == 1) {
+                val newIndex = max((hoveredCurveIndex-1), 0)
+                val newCurve = spline.curves[newIndex]
+
+                val difference = points[0].position
+                    .sub(points[1].position, Vector3d())
+
+                val newPoint = points[0].position
+                    .add(difference, Vector3d())
+
+                spline.curves[newIndex] = newCurve.copy(
+                    p0 = newCurve.p0, p1 = newCurve.p1, p2 = BezierUtil.ControlPoint(newPoint, points[1].up), p3 = points[0]
+                )
+            }
+
+            if (hoveredIndex == 2 || hoveredIndex == 3) {
+                val newIndex = min((hoveredCurveIndex+1), spline.curves.size-1)
+                val newCurve = spline.curves[newIndex]
+
+                val difference = points[3].position
+                    .sub(points[2].position, Vector3d())
+
+                val newPoint = points[3].position
+                    .add(difference, Vector3d())
+
+                spline.curves[newIndex] = newCurve.copy(
+                    p0 = points[3], p1 = BezierUtil.ControlPoint(newPoint, points[2].up), p2 = newCurve.p2, p3 = newCurve.p3
+                )
+            }
+            //endregion
 
             spline.curves[hoveredCurveIndex] = selectedCurve.copy(
                 p0 = points[0], p1 = points[1], p2 = points[2], p3 = points[3]

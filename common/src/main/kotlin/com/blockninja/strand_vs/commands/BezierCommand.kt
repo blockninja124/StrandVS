@@ -95,8 +95,8 @@ class BezierCommand {
                 .then(literal("ship")
                     .then(argument("ship", ShipArgument.ships())
                         .executes {
-                            val ship = ShipArgument.getShip(it, "ship")
-                            BezierTest.shipId = ship.id
+                            val ships = ShipArgument.getShips(it, "ship")
+                            BezierTest.shipIds = ships.map { s -> s.id }
                             1
                         }
                     )
