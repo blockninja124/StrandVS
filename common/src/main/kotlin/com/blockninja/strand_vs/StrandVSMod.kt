@@ -50,6 +50,9 @@ object StrandVSMod {
 
         val curve = BezierUtil.BezierCurve3D(a, b, c, d)
         spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
+        spline.addCurve(curve)
 
         Network.register()
     }

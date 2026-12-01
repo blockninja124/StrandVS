@@ -60,7 +60,7 @@ object BezierRenderer {
         }
 
         var prevPosition: Vector3d? = null
-        for (u in 0..99) {
+        for (u in 0..<(100*StrandVSMod.spline.curves.size)) {
             val i = u/100.0
             val newPos = StrandVSMod.spline.interpolate(i)
             if (prevPosition == null) {
