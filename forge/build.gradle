@@ -88,6 +88,17 @@ dependencies {
     compileOnly("org.joml:joml:1.10.4")
     compileOnly("org.joml:joml-primitives:1.10.0")
     // endregion
+
+    // Jackson Binary Dataformat for Object Serialization
+    def jacksonVersion = '2.14.0'
+    // forked to remove module-info
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:$jacksonVersion-rubyfork") { transitive = false }
+    implementation("com.fasterxml.jackson.module:jackson-module-parameter-names:$jacksonVersion") { transitive = false }
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-cbor:$jacksonVersion") { transitive = false }
+    implementation("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion") { transitive = false }
+    implementation("com.fasterxml.jackson.core:jackson-annotations:$jacksonVersion") { transitive = false }
+    implementation("com.fasterxml.jackson.core:jackson-core:$jacksonVersion") { transitive = false }
+    implementation("com.github.Rubydesic:jackson-kotlin-dsl:1.2.0") { transitive = false }
 }
 
 jar {
