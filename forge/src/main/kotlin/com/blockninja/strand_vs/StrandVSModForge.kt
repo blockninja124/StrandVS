@@ -24,6 +24,7 @@ class StrandVSModForge {
 
         ForgeItems.register(FMLJavaModLoadingContext.get())
         ForgeBlocks.register(FMLJavaModLoadingContext.get())
+        ForgeBlockEntities.register(FMLJavaModLoadingContext.get())
 
         // Use Forge to bootstrap the Common mod.
         //StrandVSMod.LOG.info("Hello Forge world!")

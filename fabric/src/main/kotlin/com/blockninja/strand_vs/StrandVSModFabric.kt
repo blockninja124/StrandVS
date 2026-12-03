@@ -28,6 +28,7 @@ class StrandVSModFabric : ModInitializer {
 
         FabricBlocks.initialize()
         FabricItems.initialize()
+        FabricBlockEntities.initialize()
 
         StrandVSMod.init()
     }
