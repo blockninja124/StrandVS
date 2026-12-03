@@ -26,8 +26,7 @@ class StrandVSModFabric : ModInitializer {
             BezierTest.onLevelTick(it.level)
         }
 
-
-
+        FabricBlocks.initialize()
         FabricItems.initialize()
 
         StrandVSMod.init()

@@ -23,6 +23,7 @@ class StrandVSModForge {
         MinecraftForge.EVENT_BUS.register(this.javaClass)
 
         ForgeItems.register(FMLJavaModLoadingContext.get())
+        ForgeBlocks.register(FMLJavaModLoadingContext.get())
 
         // Use Forge to bootstrap the Common mod.
         //StrandVSMod.LOG.info("Hello Forge world!")
