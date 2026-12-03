@@ -1,6 +1,6 @@
 package com.blockninja.strand_vs
 
-import com.blockninja.strand_vs.bezier.BezierBlockEntity
+import com.blockninja.strand_vs.block.be.BezierBlockEntity
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.ResourceLocation

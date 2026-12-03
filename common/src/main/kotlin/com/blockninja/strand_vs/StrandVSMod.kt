@@ -1,15 +1,9 @@
 package com.blockninja.strand_vs
 
-import com.blockninja.strand_vs.bezier.BezierTest
 import com.blockninja.strand_vs.bezier.FollowSplineAttachment
-import com.blockninja.strand_vs.bezier.networking.Network
+import com.blockninja.strand_vs.networking.Network
 import com.blockninja.strand_vs.commands.BezierCommand
 import com.blockninja.strand_vs.commands.StrandCommand
-import net.minecraft.core.registries.BuiltInRegistries
-import net.minecraft.world.item.Items
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
-import com.blockninja.strand_vs.platform.PlatformHelper
 import com.blockninja.strand_vs.util.BezierUtil
 import com.blockninja.strand_vs.util.SplineUtil
 import com.mojang.brigadier.CommandDispatcher
@@ -17,7 +11,6 @@ import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
 import org.joml.Vector3d
 import org.valkyrienskies.core.api.VsBeta
-import org.valkyrienskies.core.api.util.PhysTickOnly
 import org.valkyrienskies.mod.common.ValkyrienSkiesMod
 
 // This class is part of the common project meaning it is shared between all supported loaders. Code written here can only

@@ -1,4 +1,4 @@
-package com.blockninja.strand_vs.bezier.client
+package com.blockninja.strand_vs.client
 
 import com.blockninja.strand_vs.StrandVSMod
 import com.blockninja.strand_vs.util.SplineUtil

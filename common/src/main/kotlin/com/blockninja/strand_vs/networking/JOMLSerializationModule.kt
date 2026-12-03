@@ -1,4 +1,4 @@
-package com.blockninja.strand_vs.bezier.networking
+package com.blockninja.strand_vs.networking
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect
 import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility.ANY

@@ -1,5 +1,6 @@
-package com.blockninja.strand_vs.bezier
+package com.blockninja.strand_vs.items
 
+import com.blockninja.strand_vs.bezier.BezierTest
 import com.blockninja.strand_vs.util.BezierUtil
 import net.minecraft.network.chat.Component
 import net.minecraft.world.InteractionHand
@@ -67,7 +68,8 @@ class BezierItem(properties: Properties) : Item(properties) {
             return InteractionResult.SUCCESS
         }
 
-        BezierTest.curve.addCurve(BezierUtil.BezierCurve3D(
+        BezierTest.curve.addCurve(
+            BezierUtil.BezierCurve3D(
             BezierUtil.ControlPoint(p0!!, r0!!.normalize()),
             BezierUtil.ControlPoint(p1!!, r1!!.normalize()),
             BezierUtil.ControlPoint(p2!!, r2!!.normalize()),

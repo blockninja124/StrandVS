@@ -1,10 +1,8 @@
 package com.blockninja.strand_vs
 
-import com.blockninja.strand_vs.bezier.BezierBlock
-import com.blockninja.strand_vs.bezier.BezierItem
+import com.blockninja.strand_vs.items.BezierItem
 import net.minecraft.world.item.BlockItem
 import net.minecraft.world.item.Item
-import net.minecraft.world.level.block.Block
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext
 import net.minecraftforge.registries.DeferredRegister
 import net.minecraftforge.registries.ForgeRegistries

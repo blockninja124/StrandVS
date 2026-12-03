@@ -1,6 +1,6 @@
 package com.blockninja.strand_vs
 
-import com.blockninja.strand_vs.bezier.BezierBlockEntity
+import com.blockninja.strand_vs.block.be.BezierBlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext
 import net.minecraftforge.registries.DeferredRegister

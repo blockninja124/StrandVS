@@ -1,7 +1,6 @@
 package com.blockninja.strand_vs
 
-import com.blockninja.strand_vs.bezier.BezierBlock
-import com.blockninja.strand_vs.bezier.BezierItem
+import com.blockninja.strand_vs.items.BezierItem
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings
 import net.minecraft.core.Registry
 import net.minecraft.core.registries.BuiltInRegistries

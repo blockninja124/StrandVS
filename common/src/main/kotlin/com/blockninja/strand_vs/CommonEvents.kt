@@ -1,9 +1,9 @@
 package com.blockninja.strand_vs
 
 import com.blockninja.strand_vs.StrandVSMod.spline
-import com.blockninja.strand_vs.bezier.client.BezierRenderer.renderSpline
-import com.blockninja.strand_vs.bezier.networking.Network.CURVE_UPDATE
-import com.blockninja.strand_vs.bezier.networking.packets.CurveUpdatePacket
+import com.blockninja.strand_vs.client.BezierRenderer.renderSpline
+import com.blockninja.strand_vs.networking.Network.CURVE_UPDATE
+import com.blockninja.strand_vs.networking.packets.CurveUpdatePacket
 import com.blockninja.strand_vs.util.BezierUtil
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.Camera

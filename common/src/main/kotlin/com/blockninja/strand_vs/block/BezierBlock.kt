@@ -1,5 +1,6 @@
-package com.blockninja.strand_vs.bezier
+package com.blockninja.strand_vs.block
 
+import com.blockninja.strand_vs.block.be.BezierBlockEntity
 import net.minecraft.core.BlockPos
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block

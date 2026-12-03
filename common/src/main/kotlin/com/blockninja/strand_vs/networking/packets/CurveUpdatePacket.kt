@@ -1,4 +1,4 @@
-package com.blockninja.strand_vs.bezier.networking.packets
+package com.blockninja.strand_vs.networking.packets
 
 import com.blockninja.strand_vs.util.SplineUtil
 

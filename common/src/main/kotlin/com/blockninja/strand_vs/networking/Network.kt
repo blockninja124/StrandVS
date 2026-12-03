@@ -1,8 +1,8 @@
-package com.blockninja.strand_vs.bezier.networking
+package com.blockninja.strand_vs.networking
 
 import com.blockninja.strand_vs.StrandVSMod
 import com.blockninja.strand_vs.bezier.BezierTest
-import com.blockninja.strand_vs.bezier.networking.packets.CurveUpdatePacket
+import com.blockninja.strand_vs.networking.packets.CurveUpdatePacket
 import com.fasterxml.jackson.annotation.JsonAutoDetect
 import com.fasterxml.jackson.databind.DeserializationFeature
 import com.fasterxml.jackson.databind.ObjectMapper
