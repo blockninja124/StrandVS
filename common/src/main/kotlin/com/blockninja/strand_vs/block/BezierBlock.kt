@@ -1,7 +1,14 @@
 package com.blockninja.strand_vs.block
 
+import com.blockninja.strand_vs.StrandVSMod.spline
 import com.blockninja.strand_vs.block.be.BezierBlockEntity
+import com.blockninja.strand_vs.storage.SplineStorage
+import com.blockninja.strand_vs.util.BezierUtil
 import net.minecraft.core.BlockPos
+import net.minecraft.server.level.ServerLevel
+import net.minecraft.world.InteractionHand
+import net.minecraft.world.InteractionResult
+import net.minecraft.world.entity.player.Player
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
@@ -10,8 +17,34 @@ import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityTicker
 import net.minecraft.world.level.block.entity.BlockEntityType
 import net.minecraft.world.level.block.state.BlockState
+import net.minecraft.world.phys.BlockHitResult
+import org.joml.Vector3d
 
 class BezierBlock: Block(Properties.copy(Blocks.IRON_BLOCK)), EntityBlock {
+
+    override fun use(
+        state: BlockState,
+        level: Level,
+        pos: BlockPos,
+        player: Player,
+        hand: InteractionHand,
+        hit: BlockHitResult
+    ): InteractionResult {
+        val be = level.getBlockEntity(pos) as? BezierBlockEntity ?: return InteractionResult.FAIL
+        if (level !is ServerLevel) return InteractionResult.SUCCESS
+
+        if (be.splineId == null) {
+            val splines = SplineStorage.get(level).splines
+            val newId = splines.keys.size
+            splines[newId] = spline
+                SplineStorage.get(level).updateSplines(splines)
+            be.splineId = newId
+            return InteractionResult.SUCCESS
+        }
+        return InteractionResult.FAIL
+    }
+
+
     override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity {
         return BezierBlockEntity(pos, state)
     }
