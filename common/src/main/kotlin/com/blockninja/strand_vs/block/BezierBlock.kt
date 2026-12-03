@@ -2,8 +2,10 @@ package com.blockninja.strand_vs.block
 
 import com.blockninja.strand_vs.StrandVSMod.spline
 import com.blockninja.strand_vs.block.be.BezierBlockEntity
+import com.blockninja.strand_vs.items.BezierItem
 import com.blockninja.strand_vs.storage.SplineStorage
 import com.blockninja.strand_vs.util.BezierUtil
+import com.blockninja.strand_vs.util.SplineUtil
 import net.minecraft.core.BlockPos
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.world.InteractionHand
@@ -31,13 +33,13 @@ class BezierBlock: Block(Properties.copy(Blocks.IRON_BLOCK)), EntityBlock {
         hit: BlockHitResult
     ): InteractionResult {
         val be = level.getBlockEntity(pos) as? BezierBlockEntity ?: return InteractionResult.FAIL
+        if (player.getItemInHand(hand).item is BezierItem) return InteractionResult.PASS
         if (level !is ServerLevel) return InteractionResult.SUCCESS
 
         if (be.splineId == null) {
-            val splines = SplineStorage.get(level).splines
-            val newId = splines.keys.size
-            splines[newId] = spline
-                SplineStorage.get(level).updateSplines(splines)
+            val newId = SplineStorage.get(level).splines.keys.size
+            SplineStorage.get(level).updateSpline(newId, SplineUtil.Spline())
+
             be.splineId = newId
             return InteractionResult.SUCCESS
         }

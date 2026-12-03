@@ -26,7 +26,7 @@ object BezierRenderer {
 
         var controlPointIndex = 0
         var previousPos: Vector3dc = Vector3d()
-        StrandVSMod.spline.forEachControlPoint { p ->
+        spline.forEachControlPoint { p ->
             if (controlPointIndex == 1 || controlPointIndex == 3) {
                 val normal = p.position.sub(previousPos, Vector3d()).normalize()
                 lines
@@ -60,9 +60,9 @@ object BezierRenderer {
         }
 
         var prevPosition: Vector3d? = null
-        for (u in 0..<(100*StrandVSMod.spline.curves.size)) {
+        for (u in 0..<(100*spline.curves.size)) {
             val i = u/100.0
-            val newPos = StrandVSMod.spline.interpolate(i)
+            val newPos = spline.interpolate(i)
             if (prevPosition == null) {
                 prevPosition = newPos
                 continue
@@ -88,7 +88,7 @@ object BezierRenderer {
         val discs = buffer.getBuffer(RenderType.debugQuads())
 
         controlPointIndex = 0
-        StrandVSMod.spline.forEachControlPoint { p ->
+        spline.forEachControlPoint { p ->
             var translate = Vector3d(p.position.x(), p.position.y(), p.position.z())
             ps.pushPose()
             ps.translate(translate.x, translate.y, translate.z)

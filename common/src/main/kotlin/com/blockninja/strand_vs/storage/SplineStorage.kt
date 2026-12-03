@@ -16,6 +16,11 @@ class SplineStorage(
         setDirty()
     }
 
+    fun updateSpline(index: Int, spline: SplineUtil.Spline) {
+        splines[index] = spline
+        setDirty()
+    }
+
     override fun save(tag: CompoundTag): CompoundTag {
         tag.putByteArray("bytes", PACKET_MAPPER.writeValueAsBytes(WrappedData(splines)))
         return tag

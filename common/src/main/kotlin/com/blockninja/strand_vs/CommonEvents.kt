@@ -1,15 +1,19 @@
 package com.blockninja.strand_vs
 
 import com.blockninja.strand_vs.StrandVSMod.spline
+import com.blockninja.strand_vs.block.be.BezierBlockEntity
 import com.blockninja.strand_vs.client.BezierRenderer.renderSpline
+import com.blockninja.strand_vs.items.BezierItem
 import com.blockninja.strand_vs.networking.Network.CURVE_UPDATE
 import com.blockninja.strand_vs.networking.packets.CurveUpdatePacket
 import com.blockninja.strand_vs.util.BezierUtil
+import com.blockninja.strand_vs.util.SplineUtil
 import com.mojang.blaze3d.vertex.PoseStack
 import net.minecraft.client.Camera
 import net.minecraft.client.Minecraft
 import net.minecraft.client.renderer.MultiBufferSource
 import net.minecraft.core.BlockPos
+import net.minecraft.world.InteractionHand
 import org.joml.Vector3d
 import org.valkyrienskies.mod.api.toJOML
 import kotlin.math.max
@@ -25,6 +29,19 @@ object CommonEvents {
     // Someone whos better at render code for the love of god please fix this
     fun renderAfterTranslucent(ps: PoseStack, cam: Camera, buffer: MultiBufferSource.BufferSource) {
 
+        val item = Minecraft.getInstance().player?.getItemInHand(InteractionHand.MAIN_HAND)?.item ?: return
+        if (item !is BezierItem) return
+
+        val editingPos = item.editingPos ?: return
+        val level = Minecraft.getInstance().level ?: return
+
+        val be= level.getBlockEntity(editingPos) as? BezierBlockEntity ?: return
+        val curve = be.curve ?: return
+
+        // Too lazy to change my code to handling individual curves instead of splines
+        val dummySpline = SplineUtil.Spline()
+        dummySpline.addCurve(curve)
+
         val camPos = cam.position
 
         val pos = BlockPos(0, 0, 0) // whatever you're highlightin
@@ -32,7 +49,7 @@ object CommonEvents {
         ps.pushPose()
         ps.translate(pos.x - camPos.x, pos.y - camPos.y, pos.z - camPos.z)
 
-        renderSpline(ps, buffer, spline, cam.rotation())
+        renderSpline(ps, buffer, dummySpline, cam.rotation())
         ps.popPose()
     }
 
