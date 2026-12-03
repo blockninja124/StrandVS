@@ -1,3 +1,5 @@
+![diagram](cursed_architecture_wip.webp)
+
 So, why is my networking architecture so schizophrenic?
 
 1. I want to store all the splines in a central location (SplineStorage) so that ships can just query that instead of locating nearby blocks
